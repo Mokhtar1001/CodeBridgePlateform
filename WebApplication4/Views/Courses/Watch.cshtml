@@ -1,0 +1,243 @@
+﻿@{
+    ViewData["Title"] = "مشاهدة الكورس";
+    var course = ViewBag.Course as CodeForceAcademy.Domain.Entities.Course;
+    var lessons = ViewBag.Lessons as IEnumerable<CodeForceAcademy.Application.DTOs.LessonDto>;
+    var firstLesson = lessons?.FirstOrDefault();
+}
+
+<div class="watch-container">
+    <div class="row g-0 h-100">
+        <!-- Video Player -->
+        <div class="col-lg-9">
+            <div class="video-section p-3">
+                <div id="videoWrapper" class="video-wrapper mb-3">
+                    @if (firstLesson != null)
+                    {
+                        <iframe id="videoPlayer"
+                                src="@firstLesson.EmbedUrl"
+                                allowfullscreen
+                                allow="autoplay"
+                                class="w-100 h-100 border-0 rounded-3">
+                        </iframe>
+                    }
+                    else
+                    {
+                        <div class="no-video d-flex align-items-center justify-content-center h-100">
+                            <div class="text-center">
+                                <i class="fas fa-video-slash fa-3x text-muted mb-3 d-block"></i>
+                                <p class="text-muted">مفيش دروس متاحة دلوقتي</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Lesson Info -->
+                <div class="lesson-info-bar d-flex align-items-center justify-content-between p-3">
+                    <div>
+                        <h5 class="text-white fw-bold mb-1" id="currentLessonTitle">
+                            @(firstLesson?.Title ?? "اختار درس")
+                        </h5>
+                        <span class="text-muted small">@course?.Name</span>
+                    </div>
+                    <button class="btn btn-success btn-sm px-4" id="markCompleteBtn"
+                            data-lesson-id="@firstLesson?.Id" onclick="markComplete(this)">
+                        <i class="fas fa-check me-2"></i> تحديد كمكتمل
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Playlist -->
+        <div class="col-lg-3 playlist-sidebar">
+            <div class="playlist-header p-3">
+                <h6 class="text-white fw-bold mb-0">
+                    <i class="fas fa-list me-2 text-primary"></i>
+                    محتوى الكورس
+                </h6>
+                <span class="text-muted small">@lessons?.Count() درس</span>
+            </div>
+
+            <div class="playlist-scroll">
+                @if (lessons != null)
+                {
+                    foreach (var lesson in lessons)
+                    {
+                        <div class="playlist-item @(lesson == firstLesson ? "active" : "")"
+                             onclick="playLesson(@lesson.Id, '@lesson.EmbedUrl', '@lesson.Title', this)"
+                             data-lesson-id="@lesson.Id">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="lesson-index">@lesson.OrderIndex</div>
+                                <div class="flex-grow-1">
+                                    <div class="lesson-title">@lesson.Title</div>
+                                    <div class="lesson-duration text-muted small">
+                                        <i class="fas fa-clock me-1"></i> @lesson.DurationMinutes د
+                                    </div>
+                                </div>
+                                <div class="lesson-status">
+                                    @if (lesson.IsCompleted)
+                                    {
+                                        <i class="fas fa-check-circle text-success"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-play-circle text-muted"></i>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .watch-container {
+            height: calc(100vh - 70px);
+            display: flex;
+        }
+
+            .watch-container .row {
+                width: 100%;
+                flex: 1;
+            }
+
+        .video-section {
+            background: #0f0f1a;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-wrapper {
+            flex: 1;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 400px;
+        }
+
+        .lesson-info-bar {
+            background: #1a1a2e;
+            border-radius: 12px;
+        }
+
+        .playlist-sidebar {
+            background: #1a1a2e;
+            border-right: 1px solid rgba(99,102,241,0.2);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .playlist-header {
+            border-bottom: 1px solid rgba(99,102,241,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .playlist-scroll {
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .playlist-item {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+            .playlist-item:hover {
+                background: rgba(99,102,241,0.1);
+            }
+
+            .playlist-item.active {
+                background: rgba(99,102,241,0.2);
+                border-right: 3px solid #6366f1;
+            }
+
+        .lesson-index {
+            width: 28px;
+            height: 28px;
+            background: rgba(99,102,241,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6366f1;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .lesson-title {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.88rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .no-video {
+            background: #0d0d1a;
+            border-radius: 12px;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        function playLesson(lessonId, embedUrl, title, element) {
+            // تحديث الـ Player
+            document.getElementById('videoPlayer').src = embedUrl;
+            document.getElementById('currentLessonTitle').textContent = title;
+            document.getElementById('markCompleteBtn').dataset.lessonId = lessonId;
+
+            // تحديث الـ Active
+            document.querySelectorAll('.playlist-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+
+            // إعادة حالة الزرار
+            const btn = document.getElementById('markCompleteBtn');
+            btn.classList.remove('btn-secondary');
+            btn.classList.add('btn-success');
+            btn.innerHTML = '<i class="fas fa-check me-2"></i> تحديد كمكتمل';
+            btn.disabled = false;
+        }
+
+        function markComplete(btn) {
+            const lessonId = btn.dataset.lessonId;
+            if (!lessonId) return;
+
+            fetch('/Courses/MarkComplete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': getToken() },
+                body: JSON.stringify({ lessonId: parseInt(lessonId) })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    btn.classList.remove('btn-success');
+                    btn.classList.add('btn-secondary');
+                    btn.innerHTML = '<i class="fas fa-check-double me-2"></i> تم الإكتمال';
+                    btn.disabled = true;
+
+                    // تحديث الأيقونة في الـ Playlist
+                    const playlistItem = document.querySelector(`.playlist-item[data-lesson-id="${lessonId}"]`);
+                    if (playlistItem) {
+                        playlistItem.querySelector('.lesson-status').innerHTML =
+                            '<i class="fas fa-check-circle text-success"></i>';
+                    }
+                }
+            });
+        }
+
+        function getToken() {
+            const el = document.querySelector('input[name="__RequestVerificationToken"]');
+            return el ? el.value : '';
+        }
+    </script>
+}

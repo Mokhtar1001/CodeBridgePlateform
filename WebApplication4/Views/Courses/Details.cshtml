@@ -1,0 +1,164 @@
+﻿@model CodeForceAcademy.Domain.Entities.Course
+@{
+    ViewData["Title"] = Model.Name;
+    bool isEnrolled = ViewBag.IsEnrolled ?? false;
+}
+
+<div class="container py-5">
+    <div class="row gy-4">
+        <!-- Course Info -->
+        <div class="col-lg-8">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted">الرئيسية</a></li>
+                    <li class="breadcrumb-item"><a asp-controller="Courses" asp-action="Index" class="text-decoration-none text-muted">الكورسات</a></li>
+                    <li class="breadcrumb-item active text-white">@Model.Name</li>
+                </ol>
+            </nav>
+
+            <div class="course-detail-card p-4 mb-4">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="badge-level badge-@Model.Level.ToLower()">@Model.Level</span>
+                    <span class="text-muted small"><i class="fas fa-clock me-1"></i> @Model.DurationHours ساعة</span>
+                    <span class="text-muted small"><i class="fas fa-play-circle me-1"></i> @Model.Lessons.Count درس</span>
+                </div>
+                <h1 class="text-white fw-bold mb-3">@Model.Name</h1>
+                <p class="text-muted">@Model.Description</p>
+            </div>
+
+            <!-- Lessons List -->
+            <div class="course-detail-card p-4">
+                <h5 class="text-white fw-bold mb-4">
+                    <i class="fas fa-list me-2 text-primary"></i>
+                    محتوى الكورس (@Model.Lessons.Count درس)
+                </h5>
+                <div class="lessons-list">
+                    @foreach (var lesson in Model.Lessons.OrderBy(l => l.OrderIndex))
+                    {
+                        <div class="lesson-item d-flex align-items-center gap-3 p-3">
+                            <div class="lesson-num">@lesson.OrderIndex</div>
+                            <div class="flex-grow-1">
+                                <div class="text-white fw-semibold">@lesson.Title</div>
+                                <div class="text-muted small">
+                                    <i class="fas fa-clock me-1"></i> @lesson.DurationMinutes دقيقة
+                                </div>
+                            </div>
+                            @if (isEnrolled)
+                            {
+                                <i class="fas fa-play-circle text-primary"></i>
+                            }
+                            else
+                            {
+                                <i class="fas fa-lock text-muted"></i>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="course-sidebar p-4 sticky-top" style="top: 80px;">
+                <img src="@Model.ImageUrl" alt="@Model.Name"
+                     class="w-100 rounded-3 mb-4"
+                     style="height: 200px; object-fit: cover;"
+                     onerror="this.src='/images/courses/default.jpg'" />
+
+                @if (User.Identity.IsAuthenticated)
+                {
+                    @if (isEnrolled)
+                    {
+                        <a asp-controller="Courses" asp-action="Watch" asp-route-id="@Model.Id"
+                           class="btn btn-success w-100 btn-lg mb-3">
+                            <i class="fas fa-play me-2"></i> متابعة التعلم
+                        </a>
+                        <div class="alert alert-success text-center small">
+                            <i class="fas fa-check-circle me-2"></i> أنت مسجل في هذا الكورس
+                        </div>
+                    }
+                    else
+                    {
+                        <form asp-controller="Courses" asp-action="Enroll" method="post">
+                            <input type="hidden" name="courseId" value="@Model.Id" />
+                            <button type="submit" class="btn btn-primary w-100 btn-lg mb-3">
+                                <i class="fas fa-graduation-cap me-2"></i> سجل في الكورس مجاناً
+                            </button>
+                        </form>
+                    }
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary w-100 btn-lg mb-3">
+                        <i class="fas fa-sign-in-alt me-2"></i> سجل دخولك للتسجيل
+                    </a>
+                }
+
+                <div class="course-features mt-3">
+                    <div class="feature-row"><i class="fas fa-infinity text-primary"></i> وصول غير محدود</div>
+                    <div class="feature-row"><i class="fas fa-mobile-alt text-primary"></i> متاح على كل الأجهزة</div>
+                    <div class="feature-row"><i class="fas fa-certificate text-primary"></i> شهادة إتمام</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .course-detail-card {
+            background: #1a1a2e;
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 16px;
+        }
+
+        .course-sidebar {
+            background: #1a1a2e;
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 16px;
+        }
+
+        .lesson-item {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+            .lesson-item:hover {
+                background: rgba(99,102,241,0.1);
+            }
+
+        .lesson-num {
+            width: 32px;
+            height: 32px;
+            background: rgba(99,102,241,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6366f1;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .feature-row {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+        }
+
+        .breadcrumb-item + .breadcrumb-item::before {
+            color: rgba(255,255,255,0.3);
+        }
+    </style>
+}

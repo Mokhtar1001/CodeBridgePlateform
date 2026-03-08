@@ -1,0 +1,15 @@
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\bin\Debug\net9.0\CodeForceAcademy.Domain.deps.json
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\bin\Debug\net9.0\CodeForceAcademy.Domain.runtimeconfig.json
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\bin\Debug\net9.0\CodeForceAcademy.Domain.dll
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\bin\Debug\net9.0\CodeForceAcademy.Domain.pdb
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\obj\Debug\net9.0\CodeForceAcademy.Domain.csproj.AssemblyReference.cache
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\obj\Debug\net9.0\CodeForceAcademy.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\obj\Debug\net9.0\CodeForceAcademy.Domain.AssemblyInfoInputs.cache
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\obj\Debug\net9.0\CodeForceAcademy.Domain.AssemblyInfo.cs
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\obj\Debug\net9.0\CodeForceAcademy.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\obj\Debug\net9.0\CodeForceAcademy.Domain.sourcelink.json
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\obj\Debug\net9.0\CodeForceAcademy.Domain.dll
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\obj\Debug\net9.0\refint\CodeForceAcademy.Domain.dll
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\obj\Debug\net9.0\CodeForceAcademy.Domain.pdb
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\obj\Debug\net9.0\CodeForceAcademy.Domain.genruntimeconfig.cache
+C:\Users\Mokhtar Ahmed\source\repos\WebApplication4\CodeForceAcademy.Domain\obj\Debug\net9.0\ref\CodeForceAcademy.Domain.dll
